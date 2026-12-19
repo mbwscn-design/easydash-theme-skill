@@ -20,6 +20,8 @@
 
 ## 把聊天回复导入 EasyDash
 
+- **方式 A（推荐，新版 EasyDash Studio 0.2.8+）**：复制 AI 回复的完整 JSON 代码块，打开电脑端 EasyDash Studio 点顶部「AI 创作 / JSON → 2. 粘贴导入 / JSON 源码编辑 → 校验并应用到画布」，立即预览、微调并发布到主题市场。
+- **方式 B（离线文件导入）**：
 1. 在电脑浏览器打开[离线下载工具的文件页](skills/easydash-theme/references/chat-to-theme.html)，点 GitHub 文件工具栏里的「Download raw file」，然后双击下载的 `chat-to-theme.html`。也可直接打开解压包内的 `references/chat-to-theme.html`。
 2. 粘贴完整 JSON 或整个 JSON 代码块，点击「下载主题文件」。页面在本机检查格式并保存文件。只用手机时，也可以用纯文本编辑器以 UTF-8 保存为 `作品名.easydash.json`。
 3. 在电脑 EasyDash Studio 里点「打开工程」，选文件后播放模拟数据。手机上打开 EasyDash「主题中心 → 导入主题」，选择同一文件。

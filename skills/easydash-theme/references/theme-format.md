@@ -27,6 +27,15 @@
 
 主题 `id` 建议使用简短英文标识，首字符为字母或数字，可包含下划线、点和连字符，最多 128 字符，避免连续两个点。标题最多 120 字符。`orientation` 可取 `landscape` 或 `portrait`。`canvas.fit: "contain"` 保持宽高比并显示完整画布，`cover` 可能裁边，`fill` 会拉伸。可选的 `preview` 对象使用 `text`、`color`、`backgroundColor`、`borderColor` 指定封面标记。颜色采用 `#RRGGBB` 或 `#AARRGGBB`。
 
+**推荐设备画布比例与灵动岛避让：**
+- 通用横屏：`1280 × 520`
+- 全面屏手机横屏 (19.5:9)：`1280 × 590`
+- iPhone 灵动岛横屏 (19.5:9)：`1320 × 608`，根节点设置 `"avoidCutout": true`，核心元素保持 `x >= 104`
+- 车机中控屏：`1920 × 952`（扣除底部 128px 空调栏）或 `1280 × 720` (16:9)
+- 车机全液晶仪表屏 (8:3)：`1920 × 720`
+- 手机竖屏：`390 × 760`（`orientation: "portrait"`）
+- 最新车机端已完整兼容全部 12 种横屏组件（含 `vehicleDiagram`、`barGauge` 的 `layout: "elbow"` 折角条、`radialGauge` 的多通道 `series`）以及开机动画与开机音效。
+
 元素必须有数字坐标 `x`、`y` 和正数尺寸 `width`、`height`。数组顺序从背景到前景。可选 `rotation` 以中心为轴，正数顺时针。画布每边最多 8192，总面积最多 33,554,432 个逻辑像素。可导出的主题包含 1 至 128 个组件。
 
 ## 可选组件与外观
@@ -82,4 +91,21 @@
 
 首次从低于 5000 到达阈值时响一次。回落到 4700 或更低后才能再次触发，两次播放至少间隔 3 秒。首次读数已经很高时，需先看到低于阈值的读数。每条提示使用唯一 `id`，`hysteresis` 大于 0，`minIntervalMs` 为 250 至 60000 的整数，`volume` 为 0 至 1。最多 8 条提示及 8 份音频。每段最长 3 秒、最多 600 KiB，使用 8–48 kHz、16 位小端无压缩 PCM WAV，单声道或双声道。需要同期显示图像时，给一个 `image` 配置相同的 `cueId` 和 `focusUrl: "resource:flash.png"`，它会在这条声音播放时显示。
 
-**交付文件。** 可分享的 `作品名.easydash.json` 是 UTF-8 JSON。外层使用 `format: "easydash.theme"` 和 `version: 1`，内层 `watchface` 放 manifest，`resources` 放图片的 Base64，`audioResources` 放音频的 Base64。全部素材原始字节合计最多 24 MiB，编码后的完整文件最多 32 MiB。无素材主题用空的 `resources`。编辑器打开和手机导入都使用这份文件。
+**开机动画与开机音效（`bootAnimation`）。** 在 manifest 根节点可选添加 `bootAnimation`（支持 5 套预设：`sweep`、`mecha_init`、`minimal_fade`、`logo_sweep`、`none`）。可同时配置仪表满量程扫表 `gaugeSweep`、元素错峰入场 `entrance`、全屏透明开场图/动态 WebP `intro.image`（如 `"resource:boot.webp"`，放进 `resources`）以及开机音效 `sound`（如 `"resource:boot.wav"`，放进 `audioResources`）：
+
+```json
+"bootAnimation": {
+  "enabled": true,
+  "preset": "logo_sweep",
+  "durationMs": 2200,
+  "skipWhenDriving": true,
+  "intro": { "durationMs": 1200, "image": "resource:boot.webp", "effect": "fadeOut" },
+  "gaugeSweep": {
+    "enabled": true, "startMs": 900, "upMs": 550, "holdMs": 120, "downMs": 520,
+    "easing": "easeOutCubic", "targets": "all", "metricRoll": true
+  },
+  "sound": "resource:boot.wav"
+}
+```
+
+**交付文件。** 可分享的 `作品名.easydash.json` 是 UTF-8 JSON。外层使用 `format: "easydash.theme"` 和 `version: 1`，内层 `watchface` 放 manifest，`resources` 放图片的 Base64，`audioResources` 放音频的 Base64。全部素材原始字节合计最多 24 MiB，编码后的完整文件最多 32 MiB。无素材主题用空的 `resources`。编辑器打开（或直接点「AI 创作 / JSON」粘贴）和手机导入都使用这份文件。

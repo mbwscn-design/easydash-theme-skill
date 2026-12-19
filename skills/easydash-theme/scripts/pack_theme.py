@@ -133,6 +133,16 @@ def resources_used(manifest):
         if not finite(cue.get("threshold")) or not finite(hysteresis) or hysteresis <= 0 or type(interval) is not int or not 250 <= interval <= 60000 or not finite(volume) or not 0 <= volume <= 1:
             raise ValueError(f"请检查音效 {identifier} 的阈值、回差、冷却间隔和音量")
         names.add(resource_name(cue.get("source"), audio=True))
+    boot = manifest.get("bootAnimation")
+    if isinstance(boot, dict):
+        boot_sound = boot.get("sound")
+        if isinstance(boot_sound, str) and boot_sound.strip():
+            names.add(resource_name(boot_sound.strip(), audio=True))
+        intro = boot.get("intro")
+        if isinstance(intro, dict):
+            intro_img = intro.get("image")
+            if isinstance(intro_img, str) and intro_img.strip().startswith("resource:"):
+                names.add(resource_name(intro_img.strip(), audio=False))
     return names
 
 
