@@ -154,7 +154,7 @@
 - **有文字的开场遮罩**：填写 `textLines`（最多 3 行）时，自动以主题底色为遮罩居中展示 Logo + 终端文案；`intro.effect` 可选 `"fadeOut"` / `"zoomFadeOut"` / `"scanlineFadeOut"`。
 - `entrance.effect` 可选 `"none"` / `"fade"` / `"fadeScale"` / `"slideUp"` / `"slideDown"` / `"slideLeft"` / `"slideRight"`；`order` 可选 `"layer"` / `"centerOut"`。
 - `gaugeSweep.targets` 可选 `"all"` 或 `"primary"`（仅转速与车速）；`easing` 可选 `"easeOutCubic"` / `"easeInOutCubic"` / `"linear"`。
-- `durationMs` 范围 `300–3500`，`intro.durationMs` 范围 `0–2500`，`skipWhenDriving: true` 表示车速 > 5 km/h 时自动跳过开机遮罩。
+- `durationMs` 范围 `300–10000`（最长 10 秒），`intro.durationMs` 范围 `0–8000`（开场层最长 8 秒），`entrance.staggerMs` 范围 `0–500`，`skipWhenDriving: true` 表示车速 > 5 km/h 时自动跳过开机遮罩。
 
 ---
 
