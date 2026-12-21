@@ -26,10 +26,11 @@
 2. 粘贴完整 JSON 或整个 JSON 代码块，点击「下载主题文件」。页面在本机检查格式并保存文件。只用手机时，也可以用纯文本编辑器以 UTF-8 保存为 `作品名.easydash.json`。
 3. 在电脑 EasyDash Studio 里点「打开工程」，选文件后播放模拟数据。手机上打开 EasyDash「主题中心 → 导入主题」，选择同一文件。
 
-## 示例和进阶用法
+## 示例、实车硬件定位预设与进阶用法
 
+- **23 款领克 03（CS11 地图模式 1920×720）硬件覆盖定位与高定预设（内置于 Skill，无胎压界面）**：[定位指南与 27 元素坐标表](skills/easydash-theme/references/lynk03-2023-cluster.md) · [坐标预设 JSON](skills/easydash-theme/presets/lynk03-2023-cs11/layout.json) · [定位蓝图](skills/easydash-theme/presets/lynk03-2023-cs11/blueprint_1920x720.png) · [27 元素透明切图总览](skills/easydash-theme/presets/lynk03-2023-cs11/icons_contact_sheet.png) · [下载 23 款极光视界示例主题](examples/lynk03-2023-cyan-fusion.easydash.json?raw=true)
 - [下载可直接导入的示例主题《黄线俱乐部》](examples/yellowline-club.easydash.json?raw=true)
-- [七组中文提示词与使用说明](skills/easydash-theme/使用与提示词.md) · [下载纯文本场景示例](downloads/用户生成提示词.txt?raw=true)
+- [多场景中文提示词与使用说明](skills/easydash-theme/使用与提示词.md) · [下载纯文本场景示例](downloads/用户生成提示词.txt?raw=true)
 - [主题格式、通道 ID 和音效](skills/easydash-theme/references/theme-format.md) · [技能源码](skills/easydash-theme/SKILL.md) · [下载 .skill 格式](downloads/easydash-theme.skill?raw=true)
 
 ## 开源许可
